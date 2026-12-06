@@ -1,6 +1,6 @@
 # GitHub Action: Build and deploy to omegon cloud
 
-A GitHub Action to deploy a Docker image to [omegon cloud](https://omegon.cloud).
+Easy and quick way to deploy your Docker image to [omegon cloud](https://omegon.cloud). If you omit `build`, or set it to `false`, the action will only deploy the Docker image that you configure in the arguments.Set `build` to `true` to create a Docker image with a tag that is either your Git tag or commit SHA, and then deploy it to omegon cloud.
 
 ## Example
 
@@ -31,6 +31,8 @@ jobs:
           deploy-api-key: ${{ secrets.DEPLOY_API_KEY }}
           build: 'true'
 ```
+
+The example above will deploy
 
 ## Configuration
 
