@@ -46,8 +46,8 @@ The example above will deploy
 | `registry-username` | No | `${{ github.repository_owner }}` | Container registry username |
 | `registry-password` | No | `${{ github.token }}` | Container registry password |
 | `build` | No | `false` | Set to true to build a Docker image from your source |
-| `dockerfile` | No | | Path to a Dockerfile. Defaults to the Dockerfile in the build context. |
-| `docker-context` | No | | Set Docker build context. Defaults to the root of your repo. |
+| `dockerfile` | No | The Dockerfile in the build context | Path to a Dockerfile |
+| `docker-context` | No | The root of your repo | Set Docker build context |
 | `docker-build-args` | No | | Set Docker build arguments |
 
 ## Requirements
