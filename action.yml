@@ -1,5 +1,5 @@
-name: 'omegon cloud: Build and deploy'
-description: Build a Docker image and deploy to omegon cloud
+name: 'omegon cloud: Deploy'
+description: Deploy a Docker image to omegon cloud
 author: omegon-cloud
 
 branding:
@@ -21,7 +21,6 @@ inputs:
 
   image-url:
     description: Docker image registry and repository, without the tag
-    default: ${{ inputs.registry-url }}/${{ github.repository }}
 
   registry-url:
     description: Docker registry URL
@@ -35,10 +34,15 @@ inputs:
     description: Docker registry password or access token
     default: ${{ github.token }}
 
+  build:
+    description: Set to true to build a Docker image from your source
+    default: 'false'
+
 runs:
   using: composite
   steps:
     - name: Sign in to Docker registry
+      if: inputs.build == 'true'
       uses: docker/login-action@v4
       with:
         registry: ${{ inputs.registry-url }}
@@ -46,22 +50,39 @@ runs:
         password: ${{ inputs.registry-password }}
 
     - name: Set up Docker Buildx
+      if: inputs.build == 'true'
       uses: docker/setup-buildx-action@v4
 
+    # An image URL needs to be lower case. GitHub preserves
+    # casing from repo naming.
+    - name: Resolve and lowercase image URL
+      id: image
+      if: inputs.build == 'true'
+      shell: bash
+      env:
+        IMAGE_URL: ${{ inputs.image-url || format('{0}/{1}', inputs.registry-url, github.repository) }}
+      run: echo "url=$(echo "$IMAGE_URL" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
     - name: Build and push Docker image
+      if: inputs.build == 'true'
       uses: docker/build-push-action@v7
       with:
         push: true
-        tags: ${{ inputs.image-url }}:${{ inputs.image-tag }}
+        tags: ${{ steps.image.outputs.url }}:${{ inputs.image-tag }}
         labels: |
-          org.opencontainers.image.source=${{ github.repository }}
+          org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           org.opencontainers.image.revision=${{ github.sha }}
-          org.opencontainers.image.created=${{ github.event.head_commit.timestamp }}
           org.opencontainers.image.version=${{ inputs.image-tag }}
 
     - name: Trigger deploy
-      uses: omegon-cloud/deploy@v1
-      with:
-        deploy-api-url: ${{ inputs.deploy-api-url }}
-        deploy-api-key: ${{ inputs.deploy-api-key }}
-        image-tag: ${{ inputs.image-tag }}
+      shell: bash
+      env:
+        DEPLOY_URL: ${{ inputs.deploy-api-url }}
+        DEPLOY_KEY: ${{ inputs.deploy-api-key }}
+        IMAGE_TAG: ${{ inputs.image-tag }}
+      run: |
+        curl --fail-with-body --silent --show-error \
+          --request POST "$DEPLOY_URL" \
+          --header "X-Api-Key: $DEPLOY_KEY" \
+          --header "Content-Type: application/json" \
+          --data "{\"imageTag\":\"$IMAGE_TAG\"}"
