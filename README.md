@@ -7,7 +7,7 @@ A GitHub Action to build and deploy Docker images to [omegon cloud](https://omeg
 
 ## Example
 
-Create a `.github/workflows/build_deploy.yml` file:
+Create a `.github/workflows/deploy.yml` file:
 
 ```yml
 name: Build and deploy
@@ -29,9 +29,10 @@ jobs:
 
     steps:
       - name: Build and deploy
-        uses: omegon-cloud/build-deploy@v1
+        uses: omegon-cloud/deploy@v1
         with:
           deploy-api-key: ${{ secrets.DEPLOY_API_KEY }}
+          build: 'true'
 ```
 
 ## Configuration
@@ -45,6 +46,7 @@ jobs:
 | `registry-url` | No | `ghcr.io` | Container registry URL |
 | `registry-username` | No | `${{ github.repository_owner }}` | Container registry username |
 | `registry-password` | No | `${{ github.token }}` | Container registry password |
+| `build` | No | `false` | Set to true to build a Docker image from your source |
 
 ## Requirements
 
