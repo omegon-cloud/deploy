@@ -26,7 +26,7 @@ jobs:
 
     steps:
       - name: Build and deploy
-        uses: omegon-cloud/deploy@v1
+        uses: omegon-cloud/deploy@main
         with:
           deploy-api-key: ${{ secrets.DEPLOY_API_KEY }}
           build: 'true'
