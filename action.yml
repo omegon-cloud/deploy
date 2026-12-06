@@ -38,9 +38,21 @@ inputs:
     description: Set to true to build a Docker image from your source
     default: 'false'
 
+  dockerfile:
+    description: Path to a Dockerfile. Defaults to the Dockerfile in the build context.
+
+  docker-context:
+    description: Set Docker build context. Defaults to the root of your repo.
+
 runs:
   using: composite
   steps:
+    - uses: actions/checkout@v7
+      if: >-
+        inputs.build == 'true'
+        && inputs.docker-context != ''
+        && !startsWith(inputs.docker-context, '{{defaultContext}}')
+
     - name: Sign in to Docker registry
       if: inputs.build == 'true'
       uses: docker/login-action@v4
@@ -73,6 +85,8 @@ runs:
           org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           org.opencontainers.image.revision=${{ github.sha }}
           org.opencontainers.image.version=${{ inputs.image-tag }}
+        file: ${{ inputs.dockerfile }}
+        context: ${{ inputs.docker-context }}
 
     - name: Trigger deploy
       shell: bash
