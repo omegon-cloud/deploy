@@ -1,6 +1,9 @@
-# GitHub Actions: Build and deploy to omegon cloud
+# GitHub Action: Build and deploy to omegon cloud
 
 A GitHub Action to build and deploy Docker images to [omegon cloud](https://omegon.cloud).
+
+> [!NOTE]
+> If you're only looking to deploy, without building, see our [`omegon-cloud/build`](https://github.com/omegon-cloud/build) GitHub Action.
 
 ## Example
 

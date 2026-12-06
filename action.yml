@@ -60,13 +60,8 @@ runs:
           org.opencontainers.image.version=${{ inputs.image-tag }}
 
     - name: Trigger deploy
-      shell: bash
-      env:
-        DEPLOY_URL: ${{ inputs.deploy-api-url }}
-        DEPLOY_KEY: ${{ inputs.deploy-api-key }}
-        IMAGE_TAG: ${{ inputs.image-tag }}
-      run: |
-        curl --fail-with-body --silent --show-error \
-          --request POST "$DEPLOY_URL" \
-          --header "X-Api-Key: $DEPLOY_KEY" \
-          --json "{\"imageTag\":\"$IMAGE_TAG\"}"
+      uses: omegon-cloud/deploy@v1
+      with:
+        deploy-api-url: ${{ inputs.deploy-api-url }}
+        deploy-api-key: ${{ inputs.deploy-api-key }}
+        image-tag: ${{ inputs.image-tag }}
