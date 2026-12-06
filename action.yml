@@ -44,6 +44,9 @@ inputs:
   docker-context:
     description: Set Docker build context. Defaults to the root of your repo.
 
+  docker-build-args:
+    description: Set Docker build arguments
+
 runs:
   using: composite
   steps:
@@ -87,6 +90,7 @@ runs:
           org.opencontainers.image.version=${{ inputs.image-tag }}
         file: ${{ inputs.dockerfile }}
         context: ${{ inputs.docker-context }}
+        build-args: ${{ inputs.docker-build-args }}
 
     - name: Trigger deploy
       shell: bash

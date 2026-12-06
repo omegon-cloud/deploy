@@ -46,6 +46,7 @@ jobs:
 | `build` | No | `false` | Set to true to build a Docker image from your source |
 | `dockerfile` | No | | Path to a Dockerfile. Defaults to the Dockerfile in the build context. |
 | `docker-context` | No | | Set Docker build context. Defaults to the root of your repo. |
+| `docker-build-args` | No | | Set Docker build arguments |
 
 ## Requirements
 
