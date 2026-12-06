@@ -32,8 +32,6 @@ jobs:
           build: 'true'
 ```
 
-The example above will deploy
-
 ## Configuration
 
 | Input | Required | Default | Description |
