@@ -31,7 +31,7 @@ jobs:
       - name: Build and deploy
         uses: omegon-cloud/build-deploy@v1
         with:
-          deploy-api-key: ${{ secrets.deploy_API_KEY }}
+          deploy-api-key: ${{ secrets.DEPLOY_API_KEY }}
 ```
 
 ## Configuration
